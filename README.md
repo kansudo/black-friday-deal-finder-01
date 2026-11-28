@@ -24,7 +24,7 @@ node serve.ts
 
 Requires Node 22/24. No dependencies, no build step. The site is split into
 files with one clear job each: `app/index.html` (shell), `app/style.css`
-(look), `app/data.js` (the 16 checked deals + comparisons), `app/main.js`
+(look), `app/data.js` (the 29 checked deals + comparisons), `app/main.js`
 (rendering and filters).
 
 ## Deals: sources and verification
@@ -42,16 +42,20 @@ files with one clear job each: `app/index.html` (shell), `app/style.css`
 
 ## How the "really a deal?" signal works
 
-Computed only from the discount versus the stated regular price:
+From the discount versus the stated regular price, plus sourced price-history
+evidence where it exists:
 
 - 50%+ off → "Excellent deal — deep discount"
 - 30–49% → "Strong deal"
 - 20–29% → "Good deal"
 - Under 20% → "Modest discount — check before buying"
 
-It is **not** based on price history, which was not verified. Each card also
-shows the evidence for its price (which source reported it, and for the
-MacBook Air and AirPods Pro 3, that two independent sources agreed).
+Four deals (AirPods Pro 3, Sony WH-1000XM6, Apple Watch Series 12, MacBook
+Air M5) also carry an "All-time low — best price tracked" badge, each backed
+by a named source that reported it as the lowest price tracked (see
+`app/data.js`). Each card also shows the evidence for its price (which source
+reported it, and for the MacBook Air and AirPods Pro 3, that two independent
+sources agreed).
 Prices can change or sell out — confirm the price on the store page before buying.
 
 ## Judge criteria this entry targets
